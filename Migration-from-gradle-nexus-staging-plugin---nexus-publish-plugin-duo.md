@@ -39,7 +39,7 @@ nexusPublishing {
 nexusPublishing {
     packageGroup = "com.example.mycompany.myproject"  //defaults to 'project.group'
     repositories {
-        sonatype {   //custom repository name
+        sonatype {   //custom repository name - 'sonatype' is pre-configured for Sonatype Nexus (OSSRH) which is used for The Central Repository
             stagingProfileId = "yourStagingProfileId" //can reduce execution time by even 10 seconds
         }
     }
@@ -81,7 +81,7 @@ nexusPublishing {
     packageGroup = "com.example.mycompany.myproject"  //defaults to 'project.group'
 
     repositories {
-        sonatype {   //custom repository name
+        sonatype {   //or custom repository name
             stagingProfileId = "yourStagingProfileId" //can reduce execution time by even 10 seconds
 
             //defaults to project properties 'sonatypeUsername' and 'sonatypePassword', where 'sonatype' is name of configured repository
@@ -97,4 +97,14 @@ nexusPublishing {
     clientTimeout = Duration.ofSeconds(300)
     connectTimeout = Duration.ofSeconds(60)
 }
+```
+
+## Tasks - simple case
+
+```
+./gradlew publish closeAndReleaseRepository
+```
+↓
+```gradle
+./gradlew publishToSonatype closeAndReleaseSonatypeStagingRepository
 ```

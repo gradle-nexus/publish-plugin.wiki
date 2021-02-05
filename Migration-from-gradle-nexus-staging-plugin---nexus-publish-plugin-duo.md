@@ -39,7 +39,8 @@ nexusPublishing {
 nexusPublishing {
     packageGroup = "com.example.mycompany.myproject"  //defaults to 'project.group'
     repositories {
-        sonatype {   //custom repository name - 'sonatype' is pre-configured for Sonatype Nexus (OSSRH) which is used for The Central Repository
+        sonatype {   //custom repository name - 'sonatype' is pre-configured
+                     //for Sonatype Nexus (OSSRH) which is used for The Central Repository
             stagingProfileId = "yourStagingProfileId" //can reduce execution time by even 10 seconds
         }
     }
@@ -105,6 +106,6 @@ nexusPublishing {
 ./gradlew publish closeAndReleaseRepository
 ```
 ↓
-```gradle
+```
 ./gradlew publishToSonatype closeAndReleaseSonatypeStagingRepository
 ```

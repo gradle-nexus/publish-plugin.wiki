@@ -1,0 +1,100 @@
+## Intro
+
+This page intends to help migrate from the gradle-nexus-staging-plugin + nexus-publish-plugin duo to publish-plugin.
+
+## Plugins
+
+```
+plugins {
+    ...
+    id "io.codearte.nexus-staging" version "0.22.0"
+    id "de.marcphilipp.nexus-publish" version "0.4.0"
+}
+```
+↓
+```gradle
+plugins {
+    ...
+    id "io.github.gradle-nexus.publish-plugin" version "0.1.0-SNAPSHOT"  //TODO
+}
+```
+
+## Configuration - simple case
+
+```
+nexusStaging {
+    packageGroup = "com.example.mycompany.myproject"
+    stagingProfileId = "yourStagingProfileId"
+}
+
+nexusPublishing {
+    repositories {
+        sonatype {
+        }
+    }
+}
+```
+↓
+```gradle
+nexusPublishing {
+    packageGroup = "com.example.mycompany.myproject"  //defaults to 'project.group'
+    repositories {
+        sonatype {   //custom repository name
+            stagingProfileId = "yourStagingProfileId" //can reduce execution time by even 10 seconds
+        }
+    }
+}
+```
+
+## Configuration - more customizations
+
+```
+//majority of the properties is optional, you might just don't have them in your project
+nexusStaging {
+    packageGroup = "com.example.mycompany.myproject"
+    stagingProfileId = "yourStagingProfileId"
+
+    //by default project properties 'nexusUsername' and 'nexusPassword' are used
+    username = project.findProperty("...")   
+    password = project.findProperty("...")
+    numberOfRetries = 40
+    delayBetweenRetriesInMillis = 3000
+}
+
+nexusPublishing {
+    repositories {
+        sonatype {
+            //by default value from above 'nexusStaging' closure is used (alternative project properties 'sonatypeUsername' and 'sonatypePassword')
+            username = project.findProperty("...")  
+            password = project.findProperty("...")
+        }
+    }
+
+    clientTimeout = Duration.ofSeconds(300)
+    connectTimeout = Duration.ofSeconds(60)
+
+}
+```
+↓
+```gradle
+nexusPublishing {
+    packageGroup = "com.example.mycompany.myproject"  //defaults to 'project.group'
+
+    repositories {
+        sonatype {   //custom repository name
+            stagingProfileId = "yourStagingProfileId" //can reduce execution time by even 10 seconds
+
+            //defaults to project properties 'sonatypeUsername' and 'sonatypePassword', where 'sonatype' is name of configured repository
+            username = project.findProperty("...")  
+            password = project.findProperty("...")
+
+            retrying {
+                //TODO: Configure retrying - once API is finished
+            }
+        }
+    }
+
+    clientTimeout = Duration.ofSeconds(300)
+    connectTimeout = Duration.ofSeconds(60)
+}
+```

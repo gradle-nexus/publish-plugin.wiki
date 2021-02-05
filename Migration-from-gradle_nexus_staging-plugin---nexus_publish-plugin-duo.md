@@ -1,6 +1,6 @@
 ## Intro
 
-This page intends to help migrate from the gradle-nexus-staging-plugin + nexus-publish-plugin duo to publish-plugin.
+This page was intended to help migrate from the gradle-nexus-staging-plugin + nexus-publish-plugin duo to publish-plugin.
 
 ## Plugins
 

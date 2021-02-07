@@ -88,15 +88,16 @@ nexusPublishing {
             //defaults to project properties 'sonatypeUsername' and 'sonatypePassword', where 'sonatype' is name of configured repository
             username = project.findProperty("...")  
             password = project.findProperty("...")
-
-            retrying {
-                //TODO: Configure retrying - once API is finished
-            }
         }
     }
 
     clientTimeout = Duration.ofSeconds(300)
     connectTimeout = Duration.ofSeconds(60)
+
+    transitionCheckOptions {
+        maxRetries.set(3)
+        delayBetween.set(java.time.Duration.ofMillis(1))
+    }
 }
 ```
 

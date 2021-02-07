@@ -4,9 +4,9 @@ This page was intended to help migrate from the gradle-nexus-staging-plugin + ne
 
 ## Plugins
 
-```
+```gradle
 plugins {
-    ...
+
     id "io.codearte.nexus-staging" version "0.22.0"
     id "de.marcphilipp.nexus-publish" version "0.4.0"
 }
@@ -14,7 +14,7 @@ plugins {
 ↓
 ```gradle
 plugins {
-    ...
+
     id "io.github.gradle-nexus.publish-plugin" version "0.1.0-SNAPSHOT"  //TODO
 }
 ```

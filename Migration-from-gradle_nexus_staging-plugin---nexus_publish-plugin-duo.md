@@ -13,7 +13,7 @@ plugins {
 ↓
 ```gradle
 plugins {
-    id "io.github.gradle-nexus.publish-plugin" version "0.1.0-SNAPSHOT"  //TODO
+    id "io.github.gradle-nexus.publish-plugin" version "<version>"
 }
 ```
 
@@ -106,5 +106,6 @@ nexusPublishing {
 ```
 ↓
 ```
-./gradlew publishToSonatype closeAndReleaseSonatypeStagingRepository
+./gradlew publishToSonatype closeAndReleaseStagingRepository
 ```
+(or `closeAndReleaseSonatypeStagingRepository` if preferred for consistency)

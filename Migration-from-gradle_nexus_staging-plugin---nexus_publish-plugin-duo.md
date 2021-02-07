@@ -19,7 +19,7 @@ plugins {
 
 ## Configuration - simple case
 
-```
+```gradle
 nexusStaging {
     packageGroup = "com.example.mycompany.myproject"
     stagingProfileId = "yourStagingProfileId"
@@ -47,7 +47,7 @@ nexusPublishing {
 
 ## Configuration - more customizations
 
-```
+```gradle
 //majority of the properties is optional, you might just don't have them in your project
 nexusStaging {
     packageGroup = "com.example.mycompany.myproject"

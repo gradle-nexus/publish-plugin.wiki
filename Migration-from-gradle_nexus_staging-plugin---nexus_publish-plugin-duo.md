@@ -93,8 +93,8 @@ nexusPublishing {
     connectTimeout = Duration.ofSeconds(60)
 
     transitionCheckOptions {
-        maxRetries.set(3)
-        delayBetween.set(java.time.Duration.ofMillis(1))
+        maxRetries.set(40)
+        delayBetween.set(java.time.Duration.ofMillis(3000))
     }
 }
 ```

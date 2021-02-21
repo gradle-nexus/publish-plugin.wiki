@@ -27,8 +27,7 @@ nexusStaging {
 
 nexusPublishing {
     repositories {
-        sonatype {
-        }
+        sonatype()
     }
 }
 ```
